@@ -76,19 +76,8 @@
 
 > 界面为示例数据渲染，不含真实影片、演员或库信息。点击任意图片可查看 1920×1080 原图。
 
-<p align="center">
-  <a href="./assets/readme/library.png"><img src="./assets/readme/library.png" alt="影片库暗色预览" width="24%" /></a>
-  <a href="./assets/readme/library-management.png"><img src="./assets/readme/library-management.png" alt="库管理预览" width="24%" /></a>
-  <a href="./assets/readme/search.png"><img src="./assets/readme/search.png" alt="搜索页预览" width="24%" /></a>
-  <a href="./assets/readme/actors.png"><img src="./assets/readme/actors.png" alt="演员页预览" width="24%" /></a>
-</p>
-
-<p align="center">
-  <a href="./assets/readme/tags.png"><img src="./assets/readme/tags.png" alt="标签页预览" width="24%" /></a>
-  <a href="./assets/readme/favorites.png"><img src="./assets/readme/favorites.png" alt="收藏页预览" width="24%" /></a>
-  <a href="./assets/readme/settings.png"><img src="./assets/readme/settings.png" alt="设置页预览" width="24%" /></a>
-  <a href="./assets/readme/video-detail.png"><img src="./assets/readme/video-detail.png" alt="影片详情预览" width="24%" /></a>
-</p>
+<p align="center"><a href="./assets/readme/library.png"><img src="./assets/readme/library.png" alt="影片库暗色预览" width="24%" /></a> <a href="./assets/readme/library-management.png"><img src="./assets/readme/library-management.png" alt="库管理预览" width="24%" /></a> <a href="./assets/readme/search.png"><img src="./assets/readme/search.png" alt="搜索页预览" width="24%" /></a> <a href="./assets/readme/actors.png"><img src="./assets/readme/actors.png" alt="演员页预览" width="24%" /></a></p>
+<p align="center"><a href="./assets/readme/tags.png"><img src="./assets/readme/tags.png" alt="标签页预览" width="24%" /></a> <a href="./assets/readme/favorites.png"><img src="./assets/readme/favorites.png" alt="收藏页预览" width="24%" /></a> <a href="./assets/readme/settings.png"><img src="./assets/readme/settings.png" alt="设置页预览" width="24%" /></a> <a href="./assets/readme/video-detail.png"><img src="./assets/readme/video-detail.png" alt="影片详情预览" width="24%" /></a></p>
 
 <a id="environment"></a>
 ## 首次启动前请先准备环境
@@ -103,22 +92,33 @@
 
 可识别标准番号、`FC2-PPV`、已确认的数字前缀素人番号与带厂商信号的无码番号；裸日期号无码不进抓取主链。
 
-播放版本后缀支持 4 个：`-C` / `-CH`（中文字幕）、`-LTX`（去码）、`-UC`（其他版本）。同一影片的各版本合并为一张卡，详情页可选版本播放；中字与去码互斥、须紧贴番号结尾，`-LTX` 不支持分集，`.strm` 同样适用。完整支持范围与不支持情况见 [标准库命名规则](https://github.com/spartawhy117/JvedioNext/wiki/Naming-Rules)。
+| 播放版本后缀 | 含义 | 分集 | 示例 |
+| --- | --- | --- | --- |
+| `-C` | 中文字幕 | 不支持 | `ABC-123-C` |
+| `-CH` | 中文字幕 | 不支持 | `ABC-123-CH` |
+| `-LTX` | 去码版本 | 不支持 | `ABC-123-LTX` |
+| `-UC` | 其他版本 | 支持 | `ABC-123-UC_1` |
 
 <a id="library-modes-quick"></a>
 ## 媒体库与目录源速览
 
 | 媒体库 / 目录来源 | 适合内容 | 元数据抓取 | 是否整理目录 | 是否删除原片 |
 | --- | --- | --- | --- | --- |
-| 标准库 / MetaTube 抓取 | 规范番号影片、规范命名 `.strm` | 需要 `MetaTube` | 会整理到标准库结构 | 扫描阶段不自动删除 |
+| 标准库 / MetaTube 抓取 | 规范番号影片、`.strm` 远程引用 | 需要 `MetaTube` | 会整理到标准库结构 | 扫描阶段不自动删除 |
 | 标准库 / MDCX 抓取 | MDCX 抓取输出且含 NFO 或本地图片的影片 | 先读本地 NFO；可按需补空字段 | 不整理，不写入 | 不删除原目录和原文件 |
 | 非标准本地库 | 论坛或社区下载的国产、OF 等非标准 JAV 数据 | 不需要 | 按文件夹层级自动组织合集，不搬运 | 不删除原目录和原文件 |
 
-### `.strm` 支持速览
+### 支持的路径来源
 
-- 仅适用于 `MetaTube` 标准库；文件名遵循标准库命名，内容只支持单行绝对 `http/https` 地址
-- 写法与边界见 [STRM 规则](https://github.com/spartawhy117/JvedioNext/wiki/STRM-Rules)
+| 路径形态 | 支持 | 说明 |
+| --- | --- | --- |
+| 本地磁盘目录 | 三种库均可 | 任意盘符，扫描目录自选 |
+| UNC 网络共享 | 三种库均可 | `\\NAS\share\...` 形态，需当前会话可访问 |
+| 映射网络盘 | 三种库均可 | 按可达性判定在线；断连时跳过该根并保留已有记录，恢复后可刷新 |
+| `.strm` 远程引用 | 仅标准库 | 文件内写单行绝对 `http` / `https` 地址；不支持本地路径、网络共享、磁力链与多地址 |
+| Docker 版授权根 | 仅 `/media` 下已授权目录 | 数据库卷不能放在网络共享上 |
 
+写法与边界见 [STRM 规则](https://github.com/spartawhy117/JvedioNext/wiki/STRM-Rules)、[MDCX 兼容说明](https://github.com/spartawhy117/JvedioNext/wiki/MDCX-Compatibility)。
 <a id="library-modes-detail"></a>
 <a id="core-overview"></a>
 ## 更多功能说明
