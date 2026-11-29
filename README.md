@@ -32,7 +32,7 @@
   </a>
 </p>
 
-当资源越来越多以后，`JvedioNext` 重点解决的是：怎么找、怎么补、怎么整理、怎么迁移。
+<p align="center">当资源越来越多以后，`JvedioNext` 重点解决的是：怎么找、怎么补、怎么整理、怎么迁移</p>
 
 <p align="center"><a href="./assets/readme/library.png"><img src="./assets/readme/library.png" alt="影片库预览" width="100%" /></a></p>
 
