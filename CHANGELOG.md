@@ -6,7 +6,7 @@
 
 #### Docker 部署
 
-- Docker 部署进入稳定版，以新版 Docker 部署文档为准：零必填配置，数据默认存命名卷、片源默认使用部署目录下的 media，照抄 compose 即可启动；从旧版本升级请按文档逐节更新设置。
+- Docker 部署进入稳定版，以[新版 Docker 部署文档](https://github.com/spartawhy117/JvedioNext/wiki/Docker-Deployment)为准：零必填配置，数据默认存命名卷、片源默认使用部署目录下的 media，照抄 compose 即可启动；从旧版本升级请按文档逐节更新设置。
 - 进阶配置（反向代理、STRM 白名单、MetaTube 默认地址）收敛到独立模板；数据存放与迁移说明可查数据卷位置、在页面导出备份、换机器后导入恢复。
 
 #### Docker 播放
