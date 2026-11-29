@@ -106,6 +106,8 @@ docker run -d --name jvedio -p 8080:8080 \
 
 长期使用建议改用 compose（升级只需改一行），离线环境可用 Release 页的镜像包导入。
 
+13.0.0 起 Docker 部署为稳定版，推荐直接按新版 Docker 部署文档的 compose 模板部署：零必填配置，数据默认存命名卷，片源默认使用部署目录下的 `media`。
+
 完整说明（镜像标签、compose 配置、访问控制、多盘挂载、升级）见 [Docker 镜像部署与使用](doc/wiki/docker-image-deployment.md)。
 
 ### 新用户先看
