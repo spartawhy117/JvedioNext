@@ -19,13 +19,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/-Windows-0078D4.png?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMgNS41IDEwLjUgNC41djdIM3pNMTEuNSA0LjMgMjEgM3Y4LjVoLTkuNXpNMyAxMi41aDcuNXY3TDMgMTguNXpNMTEuNSAxMi41SDIxVjIxbC05LjUtMS4zeiIvPjwvc3ZnPg%3D%3D&logoColor=white" alt="Windows 版" />
-  <img src="https://img.shields.io/badge/-Docker-2496ED.png?logo=docker&logoColor=white" alt="Docker 版" />
-  <img src="https://img.shields.io/badge/.NET-8.0-purple" alt=".NET" />
-  <img src="https://img.shields.io/badge/Tauri-2-24C8D8?logo=tauri&logoColor=white" alt="Tauri" />
-  <a href="https://github.com/spartawhy117/JvedioNext/releases/latest">
-    <img src="https://img.shields.io/github/downloads/spartawhy117/JvedioNext/latest/total.svg?label=latest%20downloads" alt="Latest Release Downloads" />
-  </a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Docker-blue" alt="Platform: Windows / Docker" />
+  <a href="https://github.com/spartawhy117/JvedioNext/releases/latest"><img src="https://img.shields.io/github/v/release/spartawhy117/JvedioNext" alt="最新版本" /></a>
+  <a href="https://github.com/spartawhy117/JvedioNext/releases"><img src="https://img.shields.io/github/downloads/spartawhy117/JvedioNext/total" alt="累计下载" /></a>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="License: GPL-3.0" />
 </p>
 
 <p align="center">当资源越来越多以后，`JvedioNext` 重点解决的是：怎么找、怎么补、怎么整理、怎么迁移</p>
