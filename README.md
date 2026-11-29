@@ -19,8 +19,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white" alt="Platform: Windows" />
-  <img src="https://img.shields.io/badge/Platform-Docker-2496ED?logo=docker&logoColor=white" alt="Platform: Docker" />
+  <img src="https://img.shields.io/badge/-Windows-0078D4.png?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMgNS41IDEwLjUgNC41djdIM3pNMTEuNSA0LjMgMjEgM3Y4LjVoLTkuNXpNMyAxMi41aDcuNXY3TDMgMTguNXpNMTEuNSAxMi41SDIxVjIxbC05LjUtMS4zeiIvPjwvc3ZnPg%3D%3D&logoColor=white" alt="Windows 版" />
+  <img src="https://img.shields.io/badge/-Docker-2496ED.png?logo=docker&logoColor=white" alt="Docker 版" />
   <img src="https://img.shields.io/badge/.NET-8.0-purple" alt=".NET" />
   <img src="https://img.shields.io/badge/Tauri-2-24C8D8?logo=tauri&logoColor=white" alt="Tauri" />
   <a href="https://github.com/spartawhy117/JvedioNext/releases/latest">
