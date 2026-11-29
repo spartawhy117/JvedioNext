@@ -123,12 +123,12 @@
 <a id="architecture-overview"></a>
 ## 架构概览
 
-`JvedioNext` 提供两种产品形态，共用同一套 Worker 与用户数据格式：
-
-- **Windows 版**：Tauri 桌面壳承载界面，本地 `.NET 8 Worker` 负责扫描、抓取、数据库、缓存、导入导出和后台任务；首次启动需要 `.NET 8` 运行时。
-- **Docker 版**：Worker 与网页前端运行在容器中，浏览器直接使用；镜像已内置运行时与 FFmpeg，不需要额外安装。
-
-两种形态可通过用户数据导出包互相迁移；标准库抓取与远端搜索都需要配置 `MetaTube`。
+| 层 | 技术 | 说明 |
+| --- | --- | --- |
+| 前端 | React 19 + TypeScript + Vite | Windows 版在 Tauri 内运行，Docker 版由浏览器加载同一套页面 |
+| 桌面壳 | Tauri 2 | 只有 Windows 版使用，负责窗口与 Worker 进程生命周期 |
+| 后端 | .NET 8 Worker | 扫描、抓取、播放会话、任务编排、导入导出，两版共用同一份进程 |
+| 存储 | SQLite | `app_datas.sqlite` 存业务数据，`app_configs.sqlite` 存配置 |
 
 <a id="acknowledgements"></a>
 ## 致谢
