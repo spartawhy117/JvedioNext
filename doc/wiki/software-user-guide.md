@@ -22,7 +22,7 @@
 - 已有 MDCX 输出的 NFO、海报和演员信息：将对应目录设为 `MDCX 抓取`，再点击 `扫描`。
 - 想保留原目录并按自己的分类管理：用 `本地库（不搜刮）`。
 
-MDCX 抓取目录的扫描、抓取、演员和用户数据迁移边界见：[MDCX 兼容使用说明](https://github.com/spartawhy117/JvedioNext/wiki/MDCX-Compatibility)。
+MDCX 抓取目录的扫描、抓取、演员和用户数据迁移边界见：[MDCX 兼容使用说明](https://github.com/spartawhy117/JvedioNext/blob/master/doc/wiki/mdcx-compatibility-guide.md)。
 
 ## 2. 标准库
 
@@ -81,7 +81,15 @@ MDCX 抓取目录的扫描、抓取、演员和用户数据迁移边界见：[MD
 
 ### 2.5 `.strm` 文件
 
-`.strm` 只适用于标准库：文件名要符合标准库命名规则，文件内容只保留一个绝对 `http / https` 播放地址。完整写法、路径支持与排障见 [支持的影片地址与路径](Media-Paths)。
+`.strm` 当前只适用于标准库；完整写法与排障见 [STRM 文件写法](strm-file-rules.md)。
+
+最小规则：
+
+- 文件名必须符合标准库命名规则，例如 `ABC-123.strm`、`ABC-123_2.strm`。
+- 文件内容建议只保留一个绝对 `http / https` 播放地址。
+- 不支持本地路径、相对路径、NAS 路径或非 `http / https` 协议。
+
+最终能否播放取决于播放器是否支持直接打开远程 URL。
 
 ### 2.6 生成预览视频
 
@@ -329,15 +337,14 @@ MDCX 抓取目录的扫描、抓取、演员和用户数据迁移边界见：[MD
 | 演员年龄、身高、罩杯补不出来 | `设置 -> 诊断 -> 演员信息获取诊断` |
 | 封面或预览生成失败 | `设置 -> 用户数据导入导出 -> FFmpeg` 和单库 `库健康` |
 | 本地库合集入口没有显示 | 确认子目录或其后代已有已导入影片，再执行 `刷新目录` |
-| 文件没有进入标准库 | `库健康 -> 查看文件规则问题`，以及 [标准库命名规则](Naming-Rules) |
-| `.strm` 没有入库或不能播放 | 检查 `.strm` 文件名、文件内容和播放器 URL 支持，详见 [支持的影片地址与路径](Media-Paths) |
-| NAS 上的库扫不到 | 确认当前 Windows 会话能打开该 UNC 或映射盘，详见 [支持的影片地址与路径](Media-Paths) |
+| 文件没有进入标准库 | `库健康 -> 查看文件规则问题` 和 `standard-library-naming-rules.md` |
+| `.strm` 没有入库或不能播放 | 检查 `.strm` 文件名、文件内容和播放器 URL 支持 |
 | 网页没有显示“已入库” | 确认 WebMarker 油猴插件已启用、WebMarker 托盘状态、所选 `app_datas.sqlite` 和 `127.0.0.1:12121` 端口；Jvedio / Worker 不需要启动，详细步骤见[《WebMarker 油猴插件使用说明》](https://github.com/spartawhy117/JvedioNext/wiki/WebMarker-Guide) |
 
 ## 相关文档
 
-- [支持的影片地址与路径](Media-Paths)：扫描根路径、`.strm` 写法和播放排障。
-- [标准库命名规则](Naming-Rules)：番号、版本后缀与分集命名。
-- [MDCX 兼容使用说明](MDCX-Compatibility)：MDCX 目录的导入与只读边界。
-- [Docker 镜像部署](Docker-Deployment)：容器部署、访问控制与升级。
-- [WebMarker 油猴插件使用说明](WebMarker-Guide)：安装、更新和排障说明。
+- `README.md`：项目首页、快速介绍、环境准备和核心页面概览。
+- `CHANGELOG.md`：正式版本更新记录。
+- `standard-library-naming-rules.md`：标准库命名规则和 `.strm` 基础规则。
+- [WebMarker 油猴插件使用说明](https://github.com/spartawhy117/JvedioNext/wiki/WebMarker-Guide)：安装、更新和排障说明。
+- GitHub Wiki：当前使用指南和左侧目录。

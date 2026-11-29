@@ -15,7 +15,7 @@
 | `docker-image-deployment.md` | `Docker-Deployment` |
 | `standard-library-naming-rules.md` | `Naming-Rules` |
 | `mdcx-compatibility-guide.md` | `MDCX-Compatibility` |
-| `media-paths-guide.md` | `Media-Paths` |
+| `strm-file-rules.md` | `STRM-Rules` |
 
 同步时脚本会清空 Wiki 仓库（除 `.git`）后按清单重建，并生成 `Home.md`、`_Sidebar.md`、`_Footer.md` 三个导航页。因此：
 

@@ -108,9 +108,36 @@
 
 ## 3. `.strm` 识别规则
 
-`.strm` 只在标准库（MetaTube 抓取）中导入，文件名同样遵循本页的番号命名规则；文件内容只支持单行绝对 `http/https` 地址。
+| 项目 | 当前规则 |
+| --- | --- |
+| 适用范围 | 只适用于 `MetaTube` 标准库 |
+| 文件名 | 必须遵循标准库命名规则 |
+| 文件内容 | 只支持单行绝对 `http/https` 地址 |
+| 同名本地实体共存 | 本地实体优先 |
 
-完整写法、支持与不支持示例、以及扫描根路径支持见 [支持的影片地址与路径](Media-Paths)。
+### 支持示例
+
+- `ABC-123.strm`
+- `ABC-123_2.strm`
+- `ABC-123-C.strm`
+- `ABC-123-LTX.strm`
+- `FC2-PPV-4880000.strm`
+
+文件内容示例：
+
+```txt
+https://example.com/video/ABC-123.mp4
+```
+
+### 不支持示例
+
+- `我的收藏001.strm`
+- `episode01.strm`
+- 本地路径：`D:\Videos\ABC-123.mp4`
+- 相对路径：`../video/ABC-123.mp4`
+- 其它协议：`alist://abc-123`、`rtsp://...`
+
+更完整的 `.strm` 内容规则见 [strm-file-rules.md](./strm-file-rules.md)。
 
 ## 4. 当前不支持或不自动进入主链的情况
 
