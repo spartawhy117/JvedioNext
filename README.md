@@ -23,12 +23,8 @@
   <img src="https://img.shields.io/badge/Deploy-Docker-2496ED?logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/.NET-8.0-purple" alt=".NET" />
   <img src="https://img.shields.io/badge/Tauri-2-24C8D8?logo=tauri&logoColor=white" alt="Tauri" />
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="license" />
   <a href="https://github.com/spartawhy117/JvedioNext/releases/latest">
     <img src="https://img.shields.io/github/downloads/spartawhy117/JvedioNext/latest/total.svg?label=latest%20downloads" alt="Latest Release Downloads" />
-  </a>
-  <a href="https://github.com/spartawhy117/JvedioNext">
-    <img src="https://img.shields.io/github/stars/spartawhy117/JvedioNext.svg?style=flat&logo=github" alt="Stars" />
   </a>
 </p>
 
@@ -41,8 +37,7 @@
 - **找得到**：标准番号、MDCX 目录、非标资源与 `.strm` 进同一个库统一浏览
 - **补得全**：按 VID / 演员 / Tag 搜远端，按本地状态决定是否补抓
 - **迁得走**：两个版本共用一套数据格式，可导出、导入、换机器
-
-不做多用户、插件生态和完整家庭媒体服务器能力；需要那些请用 Jellyfin。
+- **不做**：多用户、插件生态与完整家庭媒体服务器能力，需要请用 Jellyfin
 
 ## 怎么开始
 
@@ -138,11 +133,20 @@
 <a id="acknowledgements"></a>
 ## 致谢
 
-本项目在开发过程中参考了以下优秀开源项目，在此表示感谢：
+**能力实现**
 
-- [clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) — Tauri 2 桌面应用架构与前端工程实践参考
 - [metatube-sdk-go](https://github.com/metatube-community/metatube-sdk-go) — 元数据搜刮能力支持
+- [clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) — Tauri 2 桌面应用架构与前端工程实践参考
 - [jvedio](https://github.com/hitchao/jvedio) — 原版 jvedio 提供了离线影片管理的核心理念参考
+- [MDCX](https://github.com/TypeJun/MDCX) — 外部管理媒体库的目录所有权划分与只读导入口径
+
+**设计对照**
+
+- [Jellyfin](https://github.com/jellyfin/jellyfin) — 播放能力协商的「上报 / 请求体内联 / 缓存兜底」三路、播放端形态与容器部署边界
+- [JavBoss](https://github.com/Solr159/JavBoss) — 演员别名治理边界与筛选区设计
+- [Stash](https://github.com/stashapp/stash) — 悬停预览分段策略与影片卡布局对照
+- [SakuraMedia](https://github.com/tinypinglite/sakuramedia) — Docker 部署的目录边界、持久化与媒体挂载隔离
+- [OpenAver](https://github.com/aoveR/OpenAver) — 搜索路径分流与来源前缀对照
 
 <a id="disclaimer"></a>
 ## 特别声明
@@ -154,14 +158,11 @@
 <a id="support"></a>
 ## 赞助开发者喝奶茶
 
-<details>
-<summary>点击展开收款码</summary>
+<details><summary>点击展开收款码</summary>
 
 如果这个项目帮你省下了一些整理和排错时间，欢迎扫码支持开发者继续维护。
 
-<p align="center">
-  <img src="./assets/readme/wechatpay.png" alt="微信支付收款码" width="280" />
-</p>
+<p align="center"><img src="./assets/readme/wechatpay.png" alt="微信支付收款码" width="280" /></p>
 
 </details>
 
