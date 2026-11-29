@@ -5,7 +5,7 @@
 </h1>
 
 <p align="center">
-  次世代离线影片管理工具，兼容 MDCX 已整理目录、标准番号库、非规则本地资源与 `.strm` 远程索引
+  次世代离线影片管理工具，兼容 MDCX 已整理目录、标准番号库、非规则本地资源与 `.strm` 远程索引；提供 Windows 桌面版与 Docker 浏览器版
 </p>
 
 <p align="center">
@@ -20,6 +20,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Windows-blue" alt="Platform" />
+  <img src="https://img.shields.io/badge/Deploy-Docker-2496ED?logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/.NET-8.0-purple" alt=".NET" />
   <img src="https://img.shields.io/badge/Tauri-2-24C8D8?logo=tauri&logoColor=white" alt="Tauri" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="license" />
@@ -42,6 +43,7 @@
 - **标签页 / 收藏页**：统一浏览、收藏和回看影片、标签与演员
 - **库健康**：集中查看抓取状态、资源缺口、规则问题、失效记录和分组一致性
 - **用户数据**：支持导入导出打包，保留媒体库、影片资料、演员资料、标签与收藏关系、封面缓存和主要配置
+- **Docker 部署**：在 Linux / NAS 上用容器运行完整媒体库，浏览器直接使用，也可把播放交给本机播放器
 - **网页入库标记油猴插件**：在 Tampermonkey 安装 Portable 包内的 WebMarker 用户脚本并启动 `WebMarker` 后，可在 JavDB / JavBus 支持的列表页为本地已入库影片显示“已入库”标记
 
 ---
@@ -51,12 +53,13 @@
 - 你有一套按番号整理或准备整理的标准影片目录，希望自动补齐元数据和 sidecar
 - 你有一批网盘导出的规范 `.strm` 文件，希望继续进入海报墙、详情页和随机选片
 - 你有从论坛或社区下载的国产、OF 等非标准 JAV 数据，希望不改原目录，按文件夹层级自动组织合集并使用标签管理
+- 你在 NAS 或 Linux 主机上用 Docker 部署，希望浏览器直接管理并播放，或把播放交给本机播放器
 
 ---
 
 ## 和通用媒体库的区别
 
-Jellyfin 这类工具更适合做家庭媒体服务器和播放入口；`JvedioNext` 更偏向本地影片库的整理和维护：扫描、抓取、补资料、查缺口、维护演员和标签、迁移自己的库。
+如果你需要多用户、插件生态和完整的家庭媒体服务器能力，Jellyfin 这类工具仍然更合适。`JvedioNext` 的定位是「自己的影片库」：重点是扫描、抓取、补资料、查缺口、维护演员和标签、迁移数据；Docker 版只是把同一套库搬到浏览器里使用，不追求成为通用媒体服务器。
 
 ---
 
@@ -87,34 +90,19 @@ Jellyfin 这类工具更适合做家庭媒体服务器和播放入口；`JvedioN
 
 ## 快速查看
 
-### Docker 部署
+### 安装方式
 
-12.0.0 起提供官方镜像：浏览器打开即可使用完整媒体库，不需要启动桌面端。
+**Windows 版**：下载 [最新版本](https://github.com/spartawhy117/JvedioNext/releases/latest) 的便携包，解压后运行 `JvedioNext.exe`；首次启动前按[环境准备](#environment)安装 `.NET 8` 运行时。
 
-**一条命令就能跑**——服务器模式、目录约定、局域网访问都已内置于镜像，不需要任何 `-e`：
+**Docker 版**（13.0.0 起稳定）：在 Linux / NAS 上按 [Docker 镜像部署与使用](doc/wiki/docker-image-deployment.md) 准备好 `compose.yaml`，执行 `docker compose up -d`，浏览器打开 `http://127.0.0.1:8080` 即可；离线环境可用 Release 页的镜像包 `docker load -i` 导入。
 
-```sh
-mkdir -p /srv/jvedio/config && sudo chown -R 1000:1000 /srv/jvedio
-
-docker run -d --name jvedio -p 8080:8080 \
-  -v /srv/jvedio/config:/config \
-  -v /volume1/AV:/media:ro \
-  ghcr.io/spartawhy117/jvedionext:latest
-```
-
-只需准备**一个** `config` 目录；`/volume1/AV` 换成你自己的片源目录即可（不用新建）。打开 `http://127.0.0.1:8080` 直接使用。
-
-长期使用建议改用 compose（升级只需改一行），离线环境可用 Release 页的镜像包导入。
-
-13.0.0 起 Docker 部署为稳定版，推荐直接按新版 Docker 部署文档的 compose 模板部署：零必填配置，数据默认存命名卷，片源默认使用部署目录下的 `media`。
-
-完整说明（镜像标签、compose 配置、访问控制、多盘挂载、升级）见 [Docker 镜像部署与使用](doc/wiki/docker-image-deployment.md)。
+安装与使用文档：[Windows 使用指南](https://github.com/spartawhy117/JvedioNext/wiki/User-Guide) · [Docker 部署文档](https://github.com/spartawhy117/JvedioNext/wiki/Docker-Deployment)
 
 ### 新用户先看
 
 - [最新版本下载](https://github.com/spartawhy117/JvedioNext/releases/latest)
 - [首次启动前请先准备环境](#environment)
-- **Docker 部署**：[一条命令跑起来](#docker-部署) 或 [完整说明](https://github.com/spartawhy117/JvedioNext/wiki/Docker-Deployment)
+- [安装方式（Windows / Docker）](#安装方式)
 - [使用指南](https://github.com/spartawhy117/JvedioNext/wiki/User-Guide)
 - [两种库模式速览](#library-modes-quick)
 - [MDCX 兼容使用说明](https://github.com/spartawhy117/JvedioNext/wiki/MDCX-Compatibility)
@@ -150,6 +138,8 @@ docker run -d --name jvedio -p 8080:8080 \
 
 <a id="environment"></a>
 ## 首次启动前请先准备环境
+
+> Docker 版镜像已内置运行时与 FFmpeg，不需要本节准备；以下仅针对 **Windows 便携版**。
 
 默认推荐安装 `x64` 版本；如果你的系统是 `32` 位 Windows，请自行改装对应的 `x86` 版本。
 
@@ -233,10 +223,10 @@ Worker process exited unexpectedly
 
 | 分组 | 说明 |
 | --- | --- |
-| 用户数据导入导出 | 迁移、备份、恢复用户环境，含封面缓存和 `VID` 列表导出 |
+| 用户数据导入导出 | 迁移、备份、恢复用户环境，含封面缓存和 `VID` 列表导出；Docker 版导入可把原媒体路径映射到服务器目录 |
 | 基本 | 主题、语言、关闭行为、调试模式、健康检查存储唤醒等待时间 |
 | 显示 | 影片卡大小、海报样式、影片库和演员页默认排序 |
-| 播放器设置 | 自定义播放器路径，未配置时回退系统默认 |
+| 播放器设置 | Windows 版自定义播放器路径，未配置时回退系统默认；Docker 版选择播放方式（网页播放 / 预设播放器 / 自定义模板） |
 | 标准库 | MetaTube 服务、请求超时、JavDB/JavBus 搜索站点地址、恢复默认和连通性测试 |
 | 诊断 | 查看 `.NET Runtime`、`MetaTube`、`FFmpeg` 和搜索来源状态 |
 | 关于 | 查看版本，跳转 GitHub Releases 获取更新 |
@@ -305,9 +295,12 @@ Worker process exited unexpectedly
 <a id="architecture-overview"></a>
 ## 架构概览
 
-`JvedioNext` 是一个 Windows 桌面应用，不是多条产品线。界面由 Tauri 桌面壳承载，本地 `.NET 8 Worker` 负责扫描、抓取、数据库、缓存、导入导出和后台任务。
+`JvedioNext` 提供两种产品形态，共用同一套 Worker 与用户数据格式：
 
-所以首次启动需要 `.NET 8` 运行时；标准库抓取和远端搜索需要配置 `MetaTube`；需要生成卡片悬停预览时需要配置 `FFmpeg`。
+- **Windows 版**：Tauri 桌面壳承载界面，本地 `.NET 8 Worker` 负责扫描、抓取、数据库、缓存、导入导出和后台任务；首次启动需要 `.NET 8` 运行时。
+- **Docker 版**：Worker 与网页前端运行在容器中，浏览器直接使用；镜像已内置运行时与 FFmpeg，不需要额外安装。
+
+两种形态可通过用户数据导出包互相迁移；标准库抓取与远端搜索都需要配置 `MetaTube`。
 
 ---
 
@@ -350,9 +343,9 @@ Worker process exited unexpectedly
 <!-- repo-report:start -->
 ## 开发简报
 
-> 自动更新：2026/04/13 01:36（Asia/Shanghai）
+> 自动更新：2026/11/29 17:47（Asia/Shanghai）
 
-累计：版本发布数 33，已完成 Issue 13，未计划 Issue 1
+累计：版本发布数 77，已完成 Issue 95，未计划 Issue 0
 
-当周（最近 7 天）：版本发布数 7，已完成 Issue 5，未计划 Issue 1
+当周（最近 7 天）：版本发布数 4，已完成 Issue 0，未计划 Issue 0
 <!-- repo-report:end -->
