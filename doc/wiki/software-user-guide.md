@@ -22,7 +22,7 @@
 - 已有 MDCX 输出的 NFO、海报和演员信息：将对应目录设为 `MDCX 抓取`，再点击 `扫描`。
 - 想保留原目录并按自己的分类管理：用 `本地库（不搜刮）`。
 
-MDCX 抓取目录的扫描、抓取、演员和用户数据迁移边界见：[MDCX 兼容使用说明](https://github.com/spartawhy117/JvedioNext/blob/master/doc/wiki/mdcx-compatibility-guide.md)。
+MDCX 抓取目录的扫描、抓取、演员和用户数据迁移边界见：[MDCX 兼容使用说明](https://github.com/spartawhy117/JvedioNext/wiki/MDCX-Compatibility)。
 
 ## 2. 标准库
 
@@ -81,15 +81,7 @@ MDCX 抓取目录的扫描、抓取、演员和用户数据迁移边界见：[MD
 
 ### 2.5 `.strm` 文件
 
-`.strm` 当前只适用于标准库；完整写法与排障见 [STRM 文件写法](strm-file-rules.md)。
-
-最小规则：
-
-- 文件名必须符合标准库命名规则，例如 `ABC-123.strm`、`ABC-123_2.strm`。
-- 文件内容建议只保留一个绝对 `http / https` 播放地址。
-- 不支持本地路径、相对路径、NAS 路径或非 `http / https` 协议。
-
-最终能否播放取决于播放器是否支持直接打开远程 URL。
+`.strm` 只适用于标准库：文件名要符合标准库命名规则，文件内容只保留一个绝对 `http / https` 播放地址。完整写法、路径支持与排障见 [支持的影片地址与路径](Media-Paths)。
 
 ### 2.6 生成预览视频
 
@@ -343,8 +335,8 @@ MDCX 抓取目录的扫描、抓取、演员和用户数据迁移边界见：[MD
 
 ## 相关文档
 
-- `README.md`：项目首页、快速介绍、环境准备和核心页面概览。
-- `CHANGELOG.md`：正式版本更新记录。
-- `standard-library-naming-rules.md`：标准库命名规则和 `.strm` 基础规则。
-- [WebMarker 油猴插件使用说明](https://github.com/spartawhy117/JvedioNext/wiki/WebMarker-Guide)：安装、更新和排障说明。
-- GitHub Wiki：当前使用指南和左侧目录。
+- [支持的影片地址与路径](Media-Paths)：扫描根路径、`.strm` 写法和播放排障。
+- [标准库命名规则](Naming-Rules)：番号、版本后缀与分集命名。
+- [MDCX 兼容使用说明](MDCX-Compatibility)：MDCX 目录的导入与只读边界。
+- [Docker 镜像部署](Docker-Deployment)：容器部署、访问控制与升级。
+- [WebMarker 油猴插件使用说明](WebMarker-Guide)：安装、更新和排障说明。

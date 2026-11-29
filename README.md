@@ -110,7 +110,7 @@
 | `.strm` 远程引用 | 仅标准库 | 文件内写单行绝对 `http` / `https` 地址；不支持本地路径、网络共享、磁力链与多地址 |
 | Docker 版授权根 | 仅 `/media` 下已授权目录 | 数据库卷不能放在网络共享上 |
 
-写法与边界见 [STRM 规则](https://github.com/spartawhy117/JvedioNext/wiki/STRM-Rules)、[MDCX 兼容说明](https://github.com/spartawhy117/JvedioNext/wiki/MDCX-Compatibility)。
+写法与边界见 [支持的影片地址与路径](https://github.com/spartawhy117/JvedioNext/wiki/Media-Paths)、[MDCX 兼容说明](https://github.com/spartawhy117/JvedioNext/wiki/MDCX-Compatibility)。
 <a id="library-modes-detail"></a>
 <a id="core-overview"></a>
 ## 更多功能说明
