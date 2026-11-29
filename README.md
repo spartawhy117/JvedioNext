@@ -66,24 +66,26 @@
 <a id="preview"></a>
 ## 预览
 
+> 界面为示例数据渲染，不含真实影片、演员或库信息。点击任意图片可查看 1920×1080 原图。
+
 <p align="center">
-  <img src="./assets/readme/dark.png" alt="影片库暗色预览" width="49%" />
-  <img src="./assets/readme/light.png" alt="影片库亮色预览" width="49%" />
+  <a href="./assets/readme/library.png"><img src="./assets/readme/library.png" alt="影片库暗色预览" width="49%" /></a>
+  <a href="./assets/readme/library-management.png"><img src="./assets/readme/library-management.png" alt="库管理预览" width="49%" /></a>
 </p>
 
 <p align="center">
-  <img src="./assets/readme/searchPage.png" alt="搜索页预览" width="49%" />
-  <img src="./assets/readme/actors.png" alt="演员页预览" width="49%" />
+  <a href="./assets/readme/search.png"><img src="./assets/readme/search.png" alt="搜索页预览" width="49%" /></a>
+  <a href="./assets/readme/actors.png"><img src="./assets/readme/actors.png" alt="演员页预览" width="49%" /></a>
 </p>
 
 <p align="center">
-  <img src="./assets/readme/tagPage.png" alt="标签页预览" width="49%" />
-  <img src="./assets/readme/favoritePag.png" alt="收藏页预览" width="49%" />
+  <a href="./assets/readme/tags.png"><img src="./assets/readme/tags.png" alt="标签页预览" width="49%" /></a>
+  <a href="./assets/readme/favorites.png"><img src="./assets/readme/favorites.png" alt="收藏页预览" width="49%" /></a>
 </p>
 
 <p align="center">
-  <img src="./assets/readme/setting.png" alt="设置页预览" width="49%" />
-  <img src="./assets/readme/setting2.png" alt="设置诊断页预览" width="49%" />
+  <a href="./assets/readme/settings.png"><img src="./assets/readme/settings.png" alt="设置页预览" width="49%" /></a>
+  <a href="./assets/readme/video-detail.png"><img src="./assets/readme/video-detail.png" alt="影片详情预览" width="49%" /></a>
 </p>
 
 ---
