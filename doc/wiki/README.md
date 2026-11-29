@@ -33,10 +33,13 @@
 
 删除页面则反向执行：删文件、删映射、删导航条目。`doc/README.md` 的 `### wiki` 分区同步增删。
 
+**增删页面必须与 `$wikiPages` 改动落在同一提交**：只删文件不改映射，脚本 preflight 会因「映射了不存在的源文件」直接抛错中止发布；只改映射不删文件，旧页面会继续发布并与新页面并存。
+
 ## 写作约束
 
 - 面向最终用户，只写「怎么用、怎么配、怎么排障」，产品内部链路、脚本名、数据库字段不进正文。
 - 跨页引用在 Wiki 里的行为与仓库内不同：本目录文件被平铺拷贝，仓库内可用的 `standard-library-naming-rules.md` 这类相对链接在 Wiki 中并不指向 `Naming-Rules` 页面。跨页链接优先使用 Wiki 页面名（如 `Naming-Rules`）或完整 URL；仓库内导航链接只服务于本地阅读。
+- 同理不要写 `https://github.com/<owner>/<repo>/blob/master/doc/wiki/<文件>.md`：它虽然能打开，但会把用户送到**仓库文件视图**而不是 Wiki 页面，样式与侧边栏全丢。跨页一律用 `https://github.com/<owner>/<repo>/wiki/<Page-Name>`。
 - 正文里的图片、附件路径同样不会被脚本搬运，需要外链。
 - 更新历史按 `doc/AGENTS.md` 收在文首「历史更新」小节，不散落大段增量记录。
 

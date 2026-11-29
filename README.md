@@ -5,15 +5,15 @@
 </h1>
 
 <p align="center">
-  次世代离线影片管理工具，兼容 MDCX 已整理目录、标准番号库、非规则本地资源与 `.strm` 远程索引；提供 Windows 桌面版与 Docker 浏览器版
+  次世代离线影片管理工具，兼容 MDCX 已整理目录、标准番号库、非规则本地资源与 `.strm` 远程索引
+  <br>
+  提供 Windows 桌面版与 Docker 浏览器版
 </p>
 
 <p align="center">
   <a href="https://github.com/spartawhy117/JvedioNext/releases/latest">最新版本下载</a>
   ·
-  <a href="https://github.com/spartawhy117/JvedioNext/wiki/User-Guide">使用指南</a>
-  ·
-  <a href="https://github.com/spartawhy117/JvedioNext/wiki/Naming-Rules">标准库命名规则</a>
+  <a href="https://github.com/spartawhy117/JvedioNext/wiki">用户文档</a>
   ·
   <a href="./CHANGELOG.md">版本更新记录</a>
 </p>
@@ -56,12 +56,12 @@
 
 ## 快速入口
 
-- [最新版本下载](https://github.com/spartawhy117/JvedioNext/releases/latest)
-- [使用指南](https://github.com/spartawhy117/JvedioNext/wiki/User-Guide)
-- [Docker 部署](https://github.com/spartawhy117/JvedioNext/wiki/Docker-Deployment)
-- [MDCX 兼容说明](https://github.com/spartawhy117/JvedioNext/wiki/MDCX-Compatibility)
-- [标准库命名规则](https://github.com/spartawhy117/JvedioNext/wiki/Naming-Rules)
-- [WebMarker 插件](https://github.com/spartawhy117/JvedioNext/wiki/WebMarker-Guide)
+- [使用指南](https://github.com/spartawhy117/JvedioNext/wiki/User-Guide)：库类型选择、建库扫描抓取、页面与设置速查、工作流、排障
+- [Docker 部署](https://github.com/spartawhy117/JvedioNext/wiki/Docker-Deployment)：容器部署、访问控制、升级与数据迁移
+- [支持的影片地址与路径](https://github.com/spartawhy117/JvedioNext/wiki/Media-Paths)：本地 / UNC / 映射盘 / `.strm` 五类来源与排障
+- [标准库命名规则](https://github.com/spartawhy117/JvedioNext/wiki/Naming-Rules)：番号识别、版本后缀与分集规则
+- [MDCX 兼容说明](https://github.com/spartawhy117/JvedioNext/wiki/MDCX-Compatibility)：MDCX 目录导入与只读边界
+- [WebMarker 插件](https://github.com/spartawhy117/JvedioNext/wiki/WebMarker-Guide)：网页端已入库标记的安装与排障
 
 <a id="preview"></a>
 ## 预览
