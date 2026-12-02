@@ -80,9 +80,11 @@
 | 写法 | 当前处理 | 示例 |
 | --- | --- | --- |
 | 下划线数字 | multipart | `ABC-123_2` |
-| 括号数字 | multipart | `ABC-123(2)` |
+| 短横线数字 | multipart | `ABC-123-1` |
+| 括号数字 | multipart | `ABC-123(2)`、`ABC-123（2）` |
 | 光盘/分段 | multipart | `ABC-123 CD1`、`ABC-123 DISC2` |
 | `PART / PT` | multipart | `ABC-123 PART2`、`ABC-123 PT2` |
+| 紧贴连写 | multipart | `ABC-123CD3`、`ABC-123FHD2` |
 
 ### 2.3 无码 multipart
 

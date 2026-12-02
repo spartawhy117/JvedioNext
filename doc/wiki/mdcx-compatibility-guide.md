@@ -18,6 +18,7 @@
       <VID>-fanart.jpg
       behind the scenes/
       extrafanart/
+      .actors/
 
 第二形态：影片目录直接位于扫描根下
 <扫描根>/
@@ -28,7 +29,7 @@
 ```
 
 - 请选择盘符根、MDCX 输出根或直接包含影片目录的上层，不要把某一部影片目录当成整套库的扫描根。
-- `backdrops`、`behind the scenes`、`extrafanart`、`extrafanart_copy`、`trailers` 是资源目录，会在发现影片前跳过，不会生成影片卡；其中 `extrafanart` 的直接图片会在对应影片详情中作为剧照显示。
+- `backdrops`、`behind the scenes`、`extrafanart`、`extrafanart_copy`、`trailers`、`.actors` / `_actors` 是资源目录，会在发现影片前跳过，不会生成影片卡；其中 `extrafanart` 的直接图片会在对应影片详情中作为剧照显示，`.actors` / `_actors` 里与 NFO 演员同名的头像图（`.jpg` / `.jpeg` / `.png` / `.webp`）会被复制进 Jvedio 演员头像缓存，原图不改动。
 - 演员关系只读取影片同目录 NFO 的 `<actor><name>`；不会根据演员父目录或`VID + 演员名`目录猜测。
 - 目录预检可提示“建议使用 MDCX 抓取”，但不会自动切换来源类型。不同来源类型的扫描根不能重叠。
 

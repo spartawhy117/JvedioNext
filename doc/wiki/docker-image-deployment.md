@@ -149,7 +149,7 @@ docker compose exec jvedio ls /media
 
 ### 缓存落宿主盘
 
-`/cache` 只放播放/转码的会话级临时文件（镜像内匿名卷，删容器自动清理），默认不必配置。要落到宿主盘便于观察时，在 `volumes` 里加一行：
+`/cache` 只放播放/转码的会话级临时文件（镜像内匿名卷，内容可随时丢弃），默认不必配置。要落到宿主盘便于观察时，在 `volumes` 里加一行：
 
 ```yaml
       - /srv/jvedio/cache:/cache
@@ -193,7 +193,7 @@ docker compose exec jvedio ls /media
       NVIDIA_DRIVER_CAPABILITIES: compute,video,utility
 ```
 
-NVIDIA 容器里没有 `/dev/dri`，toolkit 注入的是 `/dev/nvidiactl`、`/dev/nvidia0` 等节点；**只手工挂 `/dev/nvidia0` 不够**，驱动库与 capabilities 也要靠 toolkit 注入。NAS 请按其容器管理器文档配置 NVIDIA 运行时。改完重建容器生效：
+NVIDIA 容器里没有 `/dev/dri`，nvidia-container-toolkit 注入的是 `/dev/nvidiactl`、`/dev/nvidia0` 等节点，Docker Desktop 环境则是 `/dev/dxg`；**只手工挂 `/dev/nvidia0` 不够**，驱动库与 capabilities 也要靠 toolkit 注入。NAS 请按其容器管理器文档配置 NVIDIA 运行时。改完重建容器生效：
 
 ```sh
 docker compose up -d
@@ -202,7 +202,7 @@ docker compose up -d
 验证设备与编码器（有输出才说明可用）：
 
 ```sh
-docker compose exec jvedio sh -c 'ls /dev/nvidiactl /dev/nvidia0 2>/dev/null; ffmpeg -hide_banner -encoders 2>/dev/null | grep nvenc'
+docker compose exec jvedio sh -c 'ls /dev/dxg /dev/nvidiactl /dev/nvidia0 2>/dev/null; ffmpeg -hide_banner -encoders 2>/dev/null | grep nvenc'
 ```
 
 服务端首次转码时读取 `ffmpeg -encoders` 并检查设备：只有同时满足设备可见、`h264_vaapi` / `h264_nvenc` 编码器可用、非烧字幕三个条件才启用；否则回退 `libx264` 软解，不影响起播。NAS 上通常还需要 `group_add` 把 render/video 组加入容器。
@@ -309,7 +309,7 @@ docker compose exec jvedio sh -c 'wget -qO- -T 8 https://example.com >/dev/null 
 1. 用上面那条 `wget` 确认容器真能到目标域名；
 2. 确认代理地址是**容器能访问**的地址（容器内的 `127.0.0.1` 是容器自己）；
 3. 用 `NO_PROXY` 保留内网目标（如 `.local`、MetaTube 所在网段）；
-4. 抓取任务在页面「任务中心」看具体错误码，`metatube_missing` 表示没配 MetaTube 地址，而不是网络不通。
+4. 抓取无法开始或部分失败时，看单库「库健康」的抓取状态与失败原因；提示 MetaTube 服务地址未配置时补地址即可，那不是网络不通。
 
 ### 环境变量参考
 
@@ -393,7 +393,7 @@ docker volume inspect jvedionext-data --format '{{ .Mountpoint }}'
 mkdir -p /srv/jvedio/data && sudo chown -R 1000:1000 /srv/jvedio/data
 ```
 
-> **属主必须是运行用户**。容器以 `1000:1000` 运行，宿主目录属主不一致会启动即失败（日志里 `ServerDataLock` 打不开 `.server.lock`）。换用户时取消 `compose.yaml` 的 `user:` 注释并填对应数字（`user: '1001:1001'`）。
+> **属主必须是运行用户**。容器以 `1000:1000` 运行，宿主目录属主不一致会启动即失败（日志提示数据目录锁 `.server.lock` 打不开）。换用户时取消 `compose.yaml` 的 `user:` 注释并填对应数字（`user: '1001:1001'`）。
 >
 > 用默认命名卷时**不需要**这一步——卷初始化会继承镜像内 `/config` 的属主，这正是默认值的好处。
 
@@ -492,7 +492,7 @@ docker compose up -d
 | `JVEDIO_PORT` | 改 `ports:` 行 |
 | `JVEDIO_BIND_ADDRESS` | 改 `ports:` 行左侧（`127.0.0.1:8080:8080`） |
 | `JVEDIO_UID` / `JVEDIO_GID` | 取消 `user:` 注释并填数字 |
-| `JVEDIO_AUTH_MODE` + `JVEDIO_ADMIN_SECRET` | 加 `environment` 填 `JVEDIO_AUTH_MODE: password`，并把口令文件挂成 `/run/secrets/admin-password` |
+| `JVEDIO_AUTH_MODE` + `JVEDIO_ADMIN_SECRET` | 加 `environment` 填 `JVEDIO_AUTH_MODE: password` 和 `JVEDIO_ADMIN_PASSWORD_FILE: /run/secrets/admin-password`，并把旧 `JVEDIO_ADMIN_SECRET` 指向的口令文件挂到该路径 |
 | `JVEDIO_ALLOWED_HOSTS` / `JVEDIO_PUBLIC_ORIGIN` / `JVEDIO_TRUSTED_PROXIES` / `JVEDIO_STRM_*` / `JVEDIO_METATUBE_SERVER_URL` / `JVEDIO_LAN_MODE` | 加 `environment` 直接填字面值，变量名不变 |
 | `JVEDIO_CACHE_HOST_DIR` | 加一行 `/cache` 挂载直接写宿主路径 |
 
