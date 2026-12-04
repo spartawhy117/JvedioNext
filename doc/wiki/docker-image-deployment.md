@@ -159,6 +159,30 @@ docker compose exec jvedio ls /media
 >
 > 悬停预览不在这里：当前预览落在数据卷的 `/config/cache/video-preview`（可重建）。要把预览也放到宿主盘，需要把 `/config` 改成宿主 bind（见「数据管理」）。
 
+### 内存占用与容器内存上限
+
+桌面版与 Docker 版使用**同一个 GC 模式：工作站 GC**（构建期配置，镜像内不再单独设置 `DOTNET_gcServer`）。工作站 GC 只有一个托管堆，常驻占用明显低于服务器 GC（多堆、按核数放大）；多容器共存的 NAS 尤其受这一项影响。容器内存上限只影响两件事：GC 堆预算默认取**上限的 75%**（不设上限时按宿主规格推算），以及容器的 OOM 边界。
+
+内存受限设备（NAS、小规格虚拟机）建议显式设上限并留 30%–50% 余量：
+
+```yaml
+    mem_limit: 4g                 # OOM 边界；GC 堆预算取其 75%
+    cpus: 2.0                     # 可选：限制可用核数（工作站 GC 只有一个堆，与堆数无关）
+```
+
+不同 NAS 管理软件的设置位置：
+
+| 平台 | 设置位置 | 写法 |
+| --- | --- | --- |
+| Synology DSM 7.2+ Container Manager | 容器「资源限制」 | 表单填内存上限；Project 部署用 compose `mem_limit` |
+| QNAP Container Station 3 | 创建容器的「资源限制」 | 表单填 CPU / 内存上限 |
+| TrueNAS SCALE | Apps → Custom App → Install via YAML | compose YAML 内 `mem_limit` |
+| unRAID | Docker 模板 → Extra Parameters | `--memory=4g --memory-swap=4g` |
+| 通用 Docker | `docker run --memory` / compose `mem_limit` | 映射 cgroup v2 `memory.max` |
+
+> 各平台 UI 字段名随版本变化，以当前版本为准。
+> **⚠️ `mem_limit` 同时是容器的 OOM 边界**：不要贴着实际占用设，留 30%–50% 余量。低于峰值会被内核 OOM kill，表现为容器莫名重启、日志只有 exit 137。
+
 ### 硬件解码
 
 硬件加速只在 `transcode` 档生效；`direct` / `remux` 不探测也不占用设备。需要烧字幕时会强制软解。
