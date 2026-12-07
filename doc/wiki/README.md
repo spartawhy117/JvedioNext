@@ -16,6 +16,7 @@
 | `standard-library-naming-rules.md` | `Naming-Rules` |
 | `mdcx-compatibility-guide.md` | `MDCX-Compatibility` |
 | `media-paths-guide.md` | `Media-Paths` |
+| `memory-usage-comparison.md` | `Memory-Usage` |
 
 同步时脚本会清空 Wiki 仓库（除 `.git`）后按清单重建，并生成 `Home.md`、`_Sidebar.md`、`_Footer.md` 三个导航页。因此：
 
