@@ -30,7 +30,7 @@
 
 1. 在 `doc/wiki/` 下新建页面文档（正文面向用户，不写内部实现细节）。
 2. 在脚本作用域的 `$wikiPageMap` 里加一条 `'<文件名>.md' = '<Page-Name>'`，页面名用连字符。
-3. 在 `Get-WikiSidebarContent` 的侧边栏里补导航项，放在「上手 / 规则与兼容 / 版本」中合适的分组下；`Home.md` 的内容在 `Sync-PublicWiki` 的 `$homeContent`。
+3. 在 `Get-WikiSidebarContent` 的侧边栏里补导航项，放在「上手 / 规则与兼容 / 版本」中合适的分组下；`Home.md` 的内容由 `Get-WikiHomeContent` 生成，`Assert-WikiSourceCoverage` 会校验每个映射页面都有入口。
 
 删除页面则反向执行：删文件、删映射、删导航条目。`doc/README.md` 的 `### wiki` 分区同步增删。
 

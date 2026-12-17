@@ -1,5 +1,5 @@
 # Jvedio Docker 主模板：零必填、零环境变量文件，照抄即可启动。
-# 进阶配置（反代 / STRM / MetaTube / 口令门）见部署文档：直接在本文件加 environment 字面值。
+# 进阶配置（反代 / STRM / MetaTube / 口令门 / 备份保留）见部署文档：直接在本文件加 environment 字面值。
 services:
   jvedio:
     image: ghcr.io/spartawhy117/jvedionext:latest  # 锁定版本时改成 :x.y.z
@@ -8,6 +8,9 @@ services:
     stop_grace_period: 45s
     # restart: unless-stopped      # 长期托管可打开（默认不带，避免干扰测试收尾与恢复用例）
     # user: '1000:1000'            # 绑定宿主目录且属主与镜像默认 1000:1000 不同时修改
+    # environment:                 # 可选：升级 / 导出备份的保留口径（条数、天数同时生效，最新一份永远保留）
+    #   JVEDIO_BACKUP_RETENTION_COUNT: '5'   # 1-100，默认 5
+    #   JVEDIO_BACKUP_RETENTION_DAYS: '30'   # 1-3650，默认 30
     ports:
       - '8080:8080'                # 左侧是宿主端口；只允许本机访问时改成 '127.0.0.1:8080:8080'
     volumes:

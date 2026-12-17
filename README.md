@@ -7,7 +7,7 @@
 <p align="center">
   次世代离线影片管理工具，兼容 MDCX 已整理目录、标准番号库、非规则本地资源与 `.strm` 远程索引
   <br>
-  提供 Windows 桌面版与 Docker 浏览器版
+  提供 Windows 版与 Docker 版
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 
 ## 它解决什么
 
-- **找得到**：标准番号、MDCX 目录、非标资源与 `.strm` 进同一个库统一浏览
+- **找得到**：标准番号影片、MDCX 目录和本地资源分库管理，`.strm` 索引也能在标准影片库浏览
 - **补得全**：按 VID / 演员 / Tag 搜远端，按本地状态决定是否补抓
 - **筛得准**：按影片、演员与业务状态三类条件同时筛选，候选带结果数
 - **迁得走**：两个版本共用一套数据格式，可导出、导入、换机器
@@ -40,16 +40,18 @@
 
 **Windows 版**：下载 [最新版本](https://github.com/spartawhy117/JvedioNext/releases/latest) 便携包，解压即用（首次启动需 [.NET 8 运行时](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0)）。
 
-**Docker 版**：照抄 [部署文档](https://github.com/spartawhy117/JvedioNext/wiki/Docker-Deployment) 的 `compose.yaml`，`docker compose up -d`，浏览器打开 `http://127.0.0.1:8080`。
+**Docker 版**：按 [部署文档](https://github.com/spartawhy117/JvedioNext/wiki/Docker-Deployment) 配置目录映射，再运行 `docker compose up -d`，浏览器打开 `http://127.0.0.1:8080`。
 
 ## 主要能力
 
-- **双标准库来源**：MetaTube 抓取补齐，MDCX 只读导入
+- **Amane 影片抓取**：标准影片库新增 Amane 支持，可单独使用，也可与 MetaTube 搭配。优先来源未命中时再查另一来源，已有资料只补缺项
 - **版本识别**：中字 / 去码 / 版本后缀自动归组
 - **本地库自动合集**：按原文件夹层级生成合集，不移动原文件
 - **远端搜索查漏**：搜 VID / 演员 / Tag，标出是否入库
-- **库健康诊断**：抓取状态、资源缺口与规则问题集中看
+- **库健康诊断**：在标准影片库内筛选待抓取影片、缺失资源和失效记录，补齐文件后可直接刷新
+- **演员头像自动补全**：影片抓取时默认按 MetaTube → Amane → JavBus 查找缺失头像，已有头像不覆盖。右键刷新成功后才换图，失败时保留原图并说明原因
 - **用户数据迁移**：导出导入覆盖库、资料、收藏与配置
+- **批量扫描维护**：可在库管理一次扫描全部库，查看进度并停止
 - **Docker 版**：NAS 跑容器，浏览器直接用
 
 > 筛选工具栏、演员扩展信息、卡片角标、网页入库标记插件等细节见[使用指南](https://github.com/spartawhy117/JvedioNext/wiki/User-Guide)。
@@ -77,7 +79,7 @@
 > Docker 版镜像已内置运行时与 FFmpeg，本节仅针对 **Windows 便携版**。
 
 - [.NET 8 ASP.NET Core Runtime 与 Desktop Runtime（x64）](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0)：**必装**，缺少时 Worker 无法启动
-- [MetaTube 服务地址](https://metatube-community.github.io/)：**抓取与远端搜索需要**，软件不内置公共后端，需自建或填已有地址
+- [MetaTube 服务地址](https://metatube-community.github.io/)：使用 MetaTube 时填写自建或已有服务地址。仅用 Amane 抓取时，在「设置 → 抓取」启用 Amane 并填写地址和 Token，无需配置 MetaTube
 - [FFmpeg](https://www.gyan.dev/ffmpeg/builds/)：可选，生成预览与本地库封面时需要；解压后把 `ffmpeg.exe`、`ffprobe.exe` 放入 `data/<user>/tools/ffmpeg/`（设置页有「打开工具目录」）
 
 ## 标准库命名规则
@@ -94,11 +96,11 @@
 <a id="library-modes-quick"></a>
 ## 媒体库与目录源速览
 
-| 媒体库 / 目录来源 | 适合内容 | 元数据抓取 | 是否整理目录 | 是否删除原片 |
+| 媒体库类型 | 适合内容 | 元数据抓取 | 是否整理目录 | 是否删除原片 |
 | --- | --- | --- | --- | --- |
-| 标准库 / MetaTube 抓取 | 规范番号影片、`.strm` 远程引用 | 需要 `MetaTube` | 会整理到标准库结构 | 扫描阶段不自动删除 |
-| 标准库 / MDCX 抓取 | MDCX 抓取输出且含 NFO 或本地图片的影片 | 先读本地 NFO；可按需补空字段 | 不整理，不写入 | 不删除原目录和原文件 |
-| 非标准本地库 | 论坛或社区下载的国产、OF 等非标准 JAV 数据 | 不需要 | 按文件夹层级自动组织合集，不搬运 | 不删除原目录和原文件 |
+| 标准影片库 | 规范番号影片、`.strm` 远程引用 | MetaTube / Amane（按抓取策略） | 会整理到标准库结构 | 扫描阶段不自动删除 |
+| MDCX 只读资料库 | MDCX 抓取输出且含 NFO 或本地图片的影片 | 先读本地 NFO；可按需补空字段 | 不整理，不写入 | 不删除原目录和原文件 |
+| 本地影片库 | 论坛或社区下载的国产、OF 等非标准 JAV 数据 | 不需要 | 按文件夹层级自动组织合集，不搬运 | 不删除原目录和原文件 |
 
 ### 支持的路径来源
 
@@ -168,9 +170,9 @@
 <!-- repo-report:start -->
 ## 开发简报
 
-> 自动更新：2026/12/14 23:57（Asia/Shanghai）
+> 自动更新：2026/11/29 17:47（Asia/Shanghai）
 
-累计：版本发布数 79，已完成 Issue 95，未计划 Issue 0
+累计：版本发布数 77，已完成 Issue 95，未计划 Issue 0
 
-当周（最近 7 天）：版本发布数 1，已完成 Issue 0，未计划 Issue 0
+当周（最近 7 天）：版本发布数 4，已完成 Issue 0，未计划 Issue 0
 <!-- repo-report:end -->
