@@ -170,9 +170,9 @@
 <!-- repo-report:start -->
 ## 开发简报
 
-> 自动更新：2026/12/21 15:31（Asia/Shanghai）
+> 自动更新：2026/12/28 16:28（Asia/Shanghai）
 
 累计：版本发布数 80，已完成 Issue 95，未计划 Issue 0
 
-当周（最近 7 天）：版本发布数 1，已完成 Issue 0，未计划 Issue 0
+当周（最近 7 天）：版本发布数 0，已完成 Issue 0，未计划 Issue 0
 <!-- repo-report:end -->
