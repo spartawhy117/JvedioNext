@@ -5,7 +5,7 @@
 </h1>
 
 <p align="center">
-  次世代离线影片管理工具，兼容 MDCX 已整理目录、标准番号库、非规则本地资源与 `.strm` 远程索引
+  次世代离线影片管理工具，兼容 MDCX 已整理目录、标准番号库、非规则本地资源与 <code>.strm</code> 远程索引
   <br>
   提供 Windows 版与 Docker 版
 </p>
@@ -20,25 +20,31 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Docker-blue" alt="Platform: Windows / Docker" />
+  <img src="https://img.shields.io/badge/frontend-NSH-1769AA" alt="前端：NSH" />
+  <img src="https://img.shields.io/badge/backend-Rust-B7410E?logo=rust&amp;logoColor=white" alt="后端：Rust" />
   <a href="https://github.com/spartawhy117/JvedioNext/releases/latest"><img src="https://img.shields.io/github/v/release/spartawhy117/JvedioNext" alt="最新版本" /></a>
   <a href="https://github.com/spartawhy117/JvedioNext/releases"><img src="https://img.shields.io/github/downloads/spartawhy117/JvedioNext/total" alt="累计下载" /></a>
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="License: GPL-3.0" />
 </p>
 
-<p align="center">当资源越来越多以后，`JvedioNext` 重点解决的是：怎么找、怎么补、怎么整理、怎么迁移</p>
+<p align="center">当资源越来越多以后，JvedioNext 重点解决的是：怎么找、怎么补、怎么整理、怎么迁移</p>
 
-<p align="center"><a href="./assets/readme/library.png"><img src="./assets/readme/library.png" alt="影片库预览" width="100%" /></a></p>
+<p align="center"><a href="./assets/readme/library.png"><img src="./assets/readme/library.png" alt="NSH 横版影片墙（示例数据）" width="100%" /></a></p>
 
 ## 它解决什么
 
 - **找得到**：标准番号影片、MDCX 目录和本地资源分库管理，`.strm` 索引也能在标准影片库浏览
 - **补得全**：按 VID / 演员 / Tag 搜远端，按本地状态决定是否补抓
 - **筛得准**：按影片、演员与业务状态三类条件同时筛选，候选带结果数
-- **迁得走**：两个版本共用一套数据格式，可导出、导入、换机器
+- **迁得走**：通过用户数据包迁移媒体库、收藏和设置；原片与 FFmpeg 工具需单独保管
+- **两端通用**：Windows 版与 Docker 版共用 NSH 前端和 Rust 后端，在桌面和浏览器里用同一套界面管理影片
+- **更省内存**：Windows 版本机库与界面在同一进程中运行。以 952 部影片为例，15.0.0 影片墙首屏占用 65.5 MiB，[比 13.1.0 降低 70.1%](https://github.com/spartawhy117/JvedioNext/wiki/Memory-Usage)
 
 ## 怎么开始
 
-**Windows 版**：下载 [最新版本](https://github.com/spartawhy117/JvedioNext/releases/latest) 便携包，解压即用（首次启动需 [.NET 8 运行时](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0)）。
+> **从 13.9.0 或更早版本升级到 15.0.0**：先在旧版导出用户数据，再用新版的空白档案或新数据卷导入。导入会覆盖目标数据，请保留旧版、原数据卷和原始备份。
+
+**Windows 版**：下载 [最新版本](https://github.com/spartawhy117/JvedioNext/releases/latest) 便携包，解压后启动，选择「使用本机媒体库」或连接远程实例；导入本机库后如提示目录不可访问，请在媒体库管理中重新选择原目录。
 
 **Docker 版**：按 [部署文档](https://github.com/spartawhy117/JvedioNext/wiki/Docker-Deployment) 配置目录映射，再运行 `docker compose up -d`，浏览器打开 `http://127.0.0.1:8080`。
 
@@ -46,13 +52,14 @@
 
 - **Amane 影片抓取**：标准影片库新增 Amane 支持，可单独使用，也可与 MetaTube 搭配。优先来源未命中时再查另一来源，已有资料只补缺项
 - **版本识别**：中字 / 去码 / 版本后缀自动归组
-- **本地库自动合集**：按原文件夹层级生成合集，不移动原文件
+- **本地影片库**：按目录生成合集，也可平铺整库或指定子目录，保留原有目录结构
 - **远端搜索查漏**：搜 VID / 演员 / Tag，标出是否入库
 - **库健康诊断**：在标准影片库内筛选待抓取影片、缺失资源和失效记录，补齐文件后可直接刷新
 - **演员头像自动补全**：影片抓取时默认按 MetaTube → Amane → JavBus 查找缺失头像，已有头像不覆盖。右键刷新成功后才换图，失败时保留原图并说明原因
 - **用户数据迁移**：导出导入覆盖库、资料、收藏与配置
 - **批量扫描维护**：可在库管理一次扫描全部库，查看进度并停止
-- **Docker 版**：NAS 跑容器，浏览器直接用
+- **扫描统计**：标准库和混合库的索引文件数与影片数不同时，分列文件数、影片数和已抓取影片数
+- **本机与远程**：Windows 版可直接管理本机库，也可连接部署在 NAS 上的 Docker 版
 
 > 筛选工具栏、演员扩展信息、卡片角标、网页入库标记插件等细节见[使用指南](https://github.com/spartawhy117/JvedioNext/wiki/User-Guide)。
 
@@ -64,23 +71,23 @@
 - [标准库命名规则](https://github.com/spartawhy117/JvedioNext/wiki/Naming-Rules)：番号识别、版本后缀与分集规则
 - [MDCX 兼容说明](https://github.com/spartawhy117/JvedioNext/wiki/MDCX-Compatibility)：MDCX 目录导入与只读边界
 - [WebMarker 插件](https://github.com/spartawhy117/JvedioNext/wiki/WebMarker-Guide)：网页端已入库标记的安装与排障
+- [Windows 版内存实测](https://github.com/spartawhy117/JvedioNext/wiki/Memory-Usage)：三个版本的内存占用、各场景降幅与测量方法
 
 <a id="preview"></a>
 ## 预览
 
-> 界面为示例数据渲染，不含真实影片、演员或库信息。点击任意图片可查看 1920×1080 原图。
+> 首图为横版影片墙，下方第一张为竖版。预览使用虚构的影片和演员资料，点击任意图片可查看 1920×1080 原图。
 
-<p align="center"><a href="./assets/readme/library.png"><img src="./assets/readme/library.png" alt="影片库暗色预览" width="24%" /></a> <a href="./assets/readme/library-management.png"><img src="./assets/readme/library-management.png" alt="库管理预览" width="24%" /></a> <a href="./assets/readme/search.png"><img src="./assets/readme/search.png" alt="搜索页预览" width="24%" /></a> <a href="./assets/readme/actors.png"><img src="./assets/readme/actors.png" alt="演员页预览" width="24%" /></a></p>
+<p align="center"><a href="./assets/readme/library-portrait.png"><img src="./assets/readme/library-portrait.png" alt="竖版影片墙预览" width="24%" /></a> <a href="./assets/readme/library-management.png"><img src="./assets/readme/library-management.png" alt="库管理预览" width="24%" /></a> <a href="./assets/readme/search.png"><img src="./assets/readme/search.png" alt="搜索页预览" width="24%" /></a> <a href="./assets/readme/actors.png"><img src="./assets/readme/actors.png" alt="演员页预览" width="24%" /></a></p>
 <p align="center"><a href="./assets/readme/tags.png"><img src="./assets/readme/tags.png" alt="标签页预览" width="24%" /></a> <a href="./assets/readme/favorites.png"><img src="./assets/readme/favorites.png" alt="收藏页预览" width="24%" /></a> <a href="./assets/readme/settings.png"><img src="./assets/readme/settings.png" alt="设置页预览" width="24%" /></a> <a href="./assets/readme/video-detail.png"><img src="./assets/readme/video-detail.png" alt="影片详情预览" width="24%" /></a></p>
 
 <a id="environment"></a>
-## 首次启动前请先准备环境
+## 首次启动与可选工具
 
 > Docker 版镜像已内置运行时与 FFmpeg，本节仅针对 **Windows 便携版**。
 
-- [.NET 8 ASP.NET Core Runtime 与 Desktop Runtime（x64）](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0)：**必装**，缺少时 Worker 无法启动
 - [MetaTube 服务地址](https://metatube-community.github.io/)：使用 MetaTube 时填写自建或已有服务地址。仅用 Amane 抓取时，在「设置 → 抓取」启用 Amane 并填写地址和 Token，无需配置 MetaTube
-- [FFmpeg](https://www.gyan.dev/ffmpeg/builds/)：可选，生成预览与本地库封面时需要；解压后把 `ffmpeg.exe`、`ffprobe.exe` 放入 `data/<user>/tools/ffmpeg/`（设置页有「打开工具目录」）
+- [FFmpeg](https://www.gyan.dev/ffmpeg/builds/)：生成预览和本地库封面时需要。在「设置 → 数据管理 → FFmpeg」可下载推荐版本；手动安装可通过「设置 → 诊断 → FFmpeg」打开工具目录。工具文件不随数据包迁移。
 
 ## 标准库命名规则
 
@@ -124,9 +131,9 @@
 
 | 层 | 技术 | 说明 |
 | --- | --- | --- |
-| 前端 | React 19 + TypeScript + Vite | Windows 版在 Tauri 内运行，Docker 版由浏览器加载同一套页面 |
-| 桌面壳 | Tauri 2 | 只有 Windows 版使用，负责窗口与 Worker 进程生命周期 |
-| 后端 | .NET 8 Worker | 扫描、抓取、播放会话、任务编排、导入导出，两版共用同一份进程 |
+| 前端 | NSH + TypeScript | Windows 版使用原生窗口，Docker 版通过浏览器访问，两者共用页面与组件。 |
+| 本机与远程连接 | Rust | Windows 版本机库在应用进程内运行；连接远程实例时通过 HTTP 访问 Docker 版。 |
+| 业务后端 | Rust | 两版共用媒体扫描、元数据抓取、播放会话、任务调度和数据迁移逻辑。 |
 | 存储 | SQLite | `app_datas.sqlite` 存业务数据，`app_configs.sqlite` 存配置 |
 
 <a id="acknowledgements"></a>
@@ -170,9 +177,9 @@
 <!-- repo-report:start -->
 ## 开发简报
 
-> 自动更新：2026/12/28 16:28（Asia/Shanghai）
+> 自动更新：2026/11/29 17:47（Asia/Shanghai）
 
-累计：版本发布数 80，已完成 Issue 95，未计划 Issue 0
+累计：版本发布数 77，已完成 Issue 95，未计划 Issue 0
 
-当周（最近 7 天）：版本发布数 0，已完成 Issue 0，未计划 Issue 0
+当周（最近 7 天）：版本发布数 4，已完成 Issue 0，未计划 Issue 0
 <!-- repo-report:end -->

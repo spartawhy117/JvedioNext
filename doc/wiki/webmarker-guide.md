@@ -1,6 +1,6 @@
 # WebMarker 油猴插件使用说明
 
-WebMarker 由 Tampermonkey 油猴插件和 Portable 包内的独立小程序组成，用于在 JavDB 与 JavBus 的支持列表页上标记已存在于本地 Jvedio 数据库中的影片。不需要启动 Jvedio 主程序或 `Jvedio.Worker.exe`。
+WebMarker 由 Tampermonkey 油猴插件和 Portable 包内的独立小程序组成，用于在 JavDB 与 JavBus 的支持列表页上标记已存在于本地 Jvedio 数据库中的影片。不需要启动 Jvedio 主程序。
 
 它只向网页脚本返回“某个番号是否已入库”，不会返回影片路径、标题、演员、库名或数据库内容。
 
@@ -15,12 +15,12 @@ WebMarker 由 Tampermonkey 油猴插件和 Portable 包内的独立小程序组�
 ├─ WebMarker/
 │  ├─ WebMarker.exe
 │  └─ jvedio-library-marker.user.js
-└─ data/
-   └─ {Windows用户名}/
-      └─ app_datas.sqlite
+└─ JvedioNext.exe
 ```
 
-首次升级后通常只需照常导入旧用户数据；WebMarker 会优先读取当前安装目录的 `data\<Windows用户名>\app_datas.sqlite`。
+当前 Windows 版的用户数据库默认不在 Portable 目录内，而在 `%APPDATA%\com.jvedio.desktop.migration\data\app_datas.sqlite`；`%APPDATA%` 通常为 `C:\Users\<你的用户名>\AppData\Roaming`。
+
+升级到新版 Windows 版后，先按使用指南导入旧用户数据；WebMarker 需要选择新版数据目录下的 `app_datas.sqlite`，旧版安装目录里的数据库不会被新版使用。
 
 ## 2. 安装 WebMarker 油猴插件
 
@@ -36,28 +36,30 @@ WebMarker 由 Tampermonkey 油猴插件和 Portable 包内的独立小程序组�
 ## 3. 启动 WebMarker 与选择数据库
 
 1. 双击 `WebMarker.exe`。
-2. 如果安装目录中只有一份有效数据库，WebMarker 会自动进入 Windows 通知区域（系统托盘）。
-3. 如果未找到数据库、数据库无效，或找到多份可用数据库，按原生提示选择自己的 `app_datas.sqlite`。提示中的常见默认位置是：
+2. 如果安装目录的 `data` 下只有一份有效数据库，WebMarker 会自动进入 Windows 通知区域（系统托盘）。
+3. 如果未找到数据库、数据库无效，或找到多份可用数据库，按原生提示选择自己的 `app_datas.sqlite`。当前 Windows 版请选择：
 
 ```text
-{JvedioNext 安装目录}\data\<Windows用户名>\app_datas.sqlite
+%APPDATA%\com.jvedio.desktop.migration\data\app_datas.sqlite
 ```
+
+提示中的「通常位于」仍指向旧版安装目录；请以实际选择为准。
 
 4. 选择成功后，浏览器刷新 JavDB 或 JavBus 的支持页面即可开始标记。
 
-WebMarker 会记住一次有效的手工选择；当安装目录再次出现唯一有效数据库时，安装目录中的数据库始终优先。
+WebMarker 会记住一次有效的手工选择；当安装目录再次出现唯一有效数据库时，安装目录中的数据库始终优先。如果新版安装目录里残留旧版 `data\<Windows用户名>\app_datas.sqlite` 并被自动选中，请从托盘菜单「选择其他数据库…」改选新版数据目录中的数据库。
 
 ### 托盘菜单
 
 在 Windows 通知区域找到 WebMarker 图标，可以：
 
 - 查看当前是否已就绪。
-- 重新检测安装目录数据库。
-- 选择其他数据库。
+- 重新检测数据库。
+- 选择其他数据库…
 - 打开 `WebMarker` 文件夹。
 - 退出网页入库标记。
 
-退出 WebMarker 会停止本地标记服务，但不会关闭 Jvedio 主程序或 Worker。Windows 可能把托盘图标收进“隐藏的图标”区域。
+退出 WebMarker 会停止本地标记服务，但不会关闭 Jvedio 主程序。Windows 可能把托盘图标收进“隐藏的图标”区域。
 
 ## 4. 哪些页面会显示标记
 
@@ -92,7 +94,7 @@ WebMarker 会记住一次有效的手工选择；当安装目录再次出现唯�
 1. WebMarker 是否仍在系统托盘中显示“状态：已就绪”。
 2. Tampermonkey 中 `JvedioNextWebMarker` 是否已启用，版本是否来自当前 Portable 包。
 3. 当前页面是否属于上表中的支持页面；影片详情页不会显示标记。
-4. WebMarker 选择的 `app_datas.sqlite` 是否就是你正在使用的 Jvedio 用户数据库。升级后在新目录启动 WebMarker，或从托盘选择正确数据库。
+4. WebMarker 选择的 `app_datas.sqlite` 是否就是你正在使用的 Jvedio 用户数据库。当前 Windows 版的数据默认位于 `%APPDATA%\com.jvedio.desktop.migration\data\app_datas.sqlite`；升级后如仍指向旧版安装目录中的数据库，请从托盘「选择其他数据库…」改选新版数据库。
 5. `127.0.0.1:12121` 是否被其他 WebMarker 或其他程序占用。先退出旧 WebMarker，再启动要使用的那一份。
 
 如果同一页面只有部分影片显示“已入库”，说明脚本和本机服务正常运行；未显示的影片是当前所选数据库中没有相同 `VID` 的记录。脚本只按番号及受控的 `-C` / `-CH` / `-LTX` 变体判断，不会按标题或演员名称模糊猜测。
@@ -109,8 +111,8 @@ WebMarker 会记住一次有效的手工选择；当安装目录再次出现唯�
 
 - WebMarker 只监听本机回环地址 `127.0.0.1`，不提供局域网访问。
 - 网页脚本只发送页面提取的番号，并只接收“是否已入库”的结果。
-- WebMarker 不会写入、迁移、修复或 checkpoint 你的数据库，也不会启动 Jvedio 或 Worker。
-- 若需要改用其他数据库，请只通过 WebMarker 托盘菜单选择，不需要编辑 JSON、输入端口或手工配置 Worker 地址。
+- WebMarker 不会写入、迁移、修复或 checkpoint 你的数据库，也不会启动 Jvedio 主程序。
+- 若需要改用其他数据库，请只通过 WebMarker 托盘菜单选择，不需要编辑 JSON 或手工配置服务地址。
 
 ## 相关文档
 
