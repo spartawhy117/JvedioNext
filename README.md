@@ -38,7 +38,7 @@
 - **筛得准**：按影片、演员与业务状态三类条件同时筛选，候选带结果数
 - **迁得走**：通过用户数据包迁移媒体库、收藏和设置；原片与 FFmpeg 工具需单独保管
 - **两端通用**：Windows 版与 Docker 版共用 NSH 前端和 Rust 后端，在桌面和浏览器里用同一套界面管理影片
-- **更省内存**：Windows 版本机库与界面在同一进程中运行。以 952 部影片为例，15.0.0 影片墙首屏占用 65.5 MiB，[比 13.1.0 降低 70.1%](https://github.com/spartawhy117/JvedioNext/wiki/Memory-Usage)
+- **更省内存**：相比旧版 .NET + React，Windows 版影片墙首屏和详情页的[内存占用降低 70% 以上](https://github.com/spartawhy117/JvedioNext/wiki/Memory-Usage)；Docker 版也适合在内存有限的 NAS 上常驻运行
 
 ## 怎么开始
 
@@ -78,7 +78,7 @@
 
 > 首图为横版影片墙，下方第一张为竖版。预览使用虚构的影片和演员资料，点击任意图片可查看 1920×1080 原图。
 
-<p align="center"><a href="./assets/readme/library-portrait.png"><img src="./assets/readme/library-portrait.png" alt="竖版影片墙预览" width="24%" /></a> <a href="./assets/readme/library-management.png"><img src="./assets/readme/library-management.png" alt="库管理预览" width="24%" /></a> <a href="./assets/readme/search.png"><img src="./assets/readme/search.png" alt="搜索页预览" width="24%" /></a> <a href="./assets/readme/actors.png"><img src="./assets/readme/actors.png" alt="演员页预览" width="24%" /></a></p>
+<p align="center"><a href="./assets/readme/library-portrait.png"><img src="./assets/readme/library-portrait.png" alt="竖版影片墙预览" width="24%" /></a> <a href="./assets/readme/library-management.png"><img src="./assets/readme/library-management.png" alt="库管理预览" width="24%" /></a> <a href="./assets/readme/search.png"><img src="./assets/readme/search.png" alt="搜索页：已入库与未入库影片对比" width="24%" /></a> <a href="./assets/readme/actors.png"><img src="./assets/readme/actors.png" alt="演员页预览" width="24%" /></a></p>
 <p align="center"><a href="./assets/readme/tags.png"><img src="./assets/readme/tags.png" alt="标签页预览" width="24%" /></a> <a href="./assets/readme/favorites.png"><img src="./assets/readme/favorites.png" alt="收藏页预览" width="24%" /></a> <a href="./assets/readme/settings.png"><img src="./assets/readme/settings.png" alt="设置页预览" width="24%" /></a> <a href="./assets/readme/video-detail.png"><img src="./assets/readme/video-detail.png" alt="影片详情预览" width="24%" /></a></p>
 
 <a id="environment"></a>
